@@ -71,3 +71,76 @@ Get-ADGroup -Filter * -SearchBase "OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local
 He comprovat que apareixen els cinc grups amb el prefix GG\_ dins de la OU Grups.
 
 ---
+
+## 4. Creació d'OU mitjançant CSV
+
+### Prova 1: Crear OU
+
+- Executar l'script amb el fitxer `ous.csv`.
+- Comprovar que es creen les OU indicades al CSV.
+- Comprovar que al fitxer `log.txt` apareix el missatge `OU creada`.
+
+### Prova 2: OU ja existent
+
+- Tornar a executar l'script.
+- Comprovar que no es creen OU duplicades.
+- Comprovar que al registre apareix `Ja existeix`.
+
+### Prova 3: Ruta incorrecta
+
+- Modificar una ruta del fitxer `ous.csv` perquè no existeixi.
+- Executar l'script.
+- Comprovar que al registre apareix `Error creant`.
+
+---
+
+## 5. Creació de grups mitjançant CSV
+
+### Prova 1: Crear grups
+
+- Executar l'script amb el fitxer `grups.csv`.
+- Comprovar que es creen els grups dins de les OU indicades.
+- Comprovar que al fitxer `logGrups.txt` apareix `Grup creat`.
+
+### Prova 2: Grup ja existent
+
+- Tornar a executar l'script.
+- Comprovar que no es creen grups duplicats.
+- Comprovar que al registre apareix `El grup ja existeix`.
+
+### Prova 3: OU inexistent
+
+- Modificar una ruta del fitxer `grups.csv` perquè no existeixi.
+- Executar l'script.
+- Comprovar que no es crea el grup.
+- Comprovar que al registre apareix `La OU no existeix`.
+
+---
+
+## 6. Creació d'usuaris mitjançant CSV
+
+### Prova 1: Crear usuaris
+
+- Executar l'script amb el fitxer `usuaris.csv`.
+- Comprovar que es creen els usuaris dins de les OU indicades.
+- Comprovar que els comptes estan habilitats.
+- Comprovar que al fitxer `logUsuaris.txt` apareix `Usuari creat`.
+
+### Prova 2: Usuari ja existent
+
+- Tornar a executar l'script.
+- Comprovar que no es creen usuaris duplicats.
+- Comprovar que al registre apareix `L'usuari ja existeix`.
+
+### Prova 3: OU inexistent
+
+- Modificar una ruta del fitxer `usuaris.csv` perquè no existeixi.
+- Executar l'script.
+- Comprovar que no es crea l'usuari.
+- Comprovar que al registre apareix `La OU no existeix`.
+
+### Prova 4: Canvi de contrasenya
+
+- Comprovar que els usuaris creats tenen l'opció de canviar la contrasenya activada en el pròxim inici de sessió.
+
+---
