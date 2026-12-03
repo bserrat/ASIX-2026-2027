@@ -1,24 +1,11 @@
-$fitxer = "C:\Compartida\ous.csv"
-$log = "C:\Compartida\log.txt"
+$fitxer = Join-Path $PSScriptRoot "ous.csv"
+$logs = Join-Path $PSScriptRoot "logs"
 
-$ous = Import-Csv $fitxer
 
-foreach ($ou in $ous) {
+function crear_carpeta_logs {
 
-    $nom = $ou.Nom
-    $ruta = $ou.Ruta
-
-    try {
-        Get-ADOrganizationalUnit -Identity "OU=$nom,$ruta" -ErrorAction Stop
-        Add-Content $log "Ja existeix: $nom"
+    if (!(Test-Path $logs)) {
+        New-Item -ItemType Directory -Path $logs
     }
-    catch {
-        try {
-            New-ADOrganizationalUnit -Name $nom -Path $ruta -ErrorAction Stop
-            Add-Content $log "OU creada: $nom"
-        }
-        catch {
-            Add-Content $log "Error creant: $nom"
-        }
-    }
+
 }
