@@ -92,11 +92,11 @@ function executar_script {
 
     crear_fitxers_logs
 
-    registrar_log "INFO" "Inici de l'execució"
+    registrar_log "INFO" "Inici de l'execucio"
 
     llegir_csv
 
-    registrar_log "INFO" "Final de l'execució"
+    registrar_log "INFO" "Final de l'execucio"
 
 }
 
