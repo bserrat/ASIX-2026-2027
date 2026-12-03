@@ -57,3 +57,31 @@ function llegir_csv {
     }
 
 }
+
+function crear_ou($nom, $ruta) {
+
+    try {
+
+        Get-ADOrganizationalUnit -Identity "OU=$nom,$ruta" -ErrorAction Stop
+
+        registrar_log "WARN" "L'OU ja existeix: $nom"
+
+    }
+    catch {
+
+        try {
+
+            New-ADOrganizationalUnit -Name $nom -Path $ruta -ErrorAction Stop
+
+            registrar_log "INFO" "OU creada correctament: $nom"
+
+        }
+        catch {
+
+            registrar_log "ERR" "Error creant l'OU: $nom"
+
+        }
+
+    }
+
+}
