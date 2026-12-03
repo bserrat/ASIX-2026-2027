@@ -1,4 +1,4 @@
-$carpeta = ".\Unitats Organitzatives"
+$carpeta = ".\Unitats_Organitzatives"
 $fitxer = "$carpeta\ous.csv"
 $logs = "$carpeta\logs"
 
