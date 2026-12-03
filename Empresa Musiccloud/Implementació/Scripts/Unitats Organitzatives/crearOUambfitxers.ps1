@@ -31,3 +31,29 @@ function registrar_log($nivell, $missatge) {
     }
 
 }
+
+function llegir_csv {
+
+    try {
+
+        $ous = Import-Csv $fitxer -ErrorAction Stop
+
+        registrar_log "INFO" "Fitxer CSV llegit correctament"
+
+        foreach ($ou in $ous) {
+
+            $nom = $ou.Nom
+            $ruta = $ou.Ruta
+
+            crear_ou $nom $ruta
+
+        }
+
+    }
+    catch {
+
+        registrar_log "ERR" "Error llegint el fitxer CSV"
+
+    }
+
+}
