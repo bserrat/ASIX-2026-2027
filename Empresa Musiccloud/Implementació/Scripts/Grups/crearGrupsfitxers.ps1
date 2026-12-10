@@ -59,3 +59,34 @@ function llegir_csv {
     }
 
 }
+
+
+function crear_grup($nom, $ruta) {
+
+    try {
+
+        Get-ADGroup -Identity $nom -ErrorAction Stop
+
+        registrar_log "WARN" "El grup ja existeix: $nom"
+
+    }
+    catch {
+
+        try {
+
+            Get-ADOrganizationalUnit -Identity $ruta -ErrorAction Stop
+
+            New-ADGroup -Name $nom -SamAccountName $nom -GroupScope Global -GroupCategory Security -Path $ruta -ErrorAction Stop
+
+            registrar_log "INFO" "Grup creat correctament: $nom"
+
+        }
+        catch {
+
+            registrar_log "ERR" "Error creant el grup: $nom"
+
+        }
+
+    }
+
+}
