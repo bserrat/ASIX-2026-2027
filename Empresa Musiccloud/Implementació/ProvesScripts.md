@@ -72,25 +72,42 @@ He comprovat que apareixen els cinc grups amb el prefix GG\_ dins de la OU Grups
 
 ---
 
-## 4. Creació d'OU mitjançant CSV
 
-### Prova 1: Crear OU
+## Script 4 – Crear OU amb fitxers i funcions
 
-- Executar l'script amb el fitxer `ous.csv`.
-- Comprovar que es creen les OU indicades al CSV.
-- Comprovar que al fitxer `log.txt` apareix el missatge `OU creada`.
+### Prova 1: Crear les unitats organitzatives
 
-### Prova 2: OU ja existent
+Executem el script des de la carpeta `Scripts`:
 
-- Tornar a executar l'script.
-- Comprovar que no es creen OU duplicades.
-- Comprovar que al registre apareix `Ja existeix`.
+```powershell
+& ".\Unitats Organitzatives\crearOUambfitxers.ps1"
+```
 
-### Prova 3: Ruta incorrecta
+Comprovem que les unitats organitzatives del fitxer `ous.csv` s'han creat correctament al domini `musiccloud.local`.
 
-- Modificar una ruta del fitxer `ous.csv` perquè no existeixi.
-- Executar l'script.
-- Comprovar que al registre apareix `Error creant`.
+**Resultat esperat:** Les OU es creen correctament i es registra el resultat al fitxer `crear_ous.log`.
+
+### Prova 2: Comprovar les OU existents
+
+Tornem a executar el mateix script sense eliminar les OU creades anteriorment.
+
+**Resultat esperat:** L'script detecta que les OU ja existeixen i registra un avís al fitxer `crear_ous.warn`.
+
+### Prova 3: Comprovar els errors
+
+Modifiquem temporalment una ruta del fitxer `ous.csv` perquè sigui incorrecta i tornem a executar l'script.
+
+**Resultat esperat:** L'script no pot crear l'OU i registra l'error al fitxer `crear_ous.err`.
+
+### Prova 4: Comprovar els fitxers de logs
+
+Entrem a la carpeta `logs` i comprovem que s'han creat els tres fitxers:
+
+- `crear_ous.log` – Registra les operacions correctes (INFO).
+- `crear_ous.warn` – Registra les OU que ja existeixen (WARN).
+- `crear_ous.err` – Registra els errors (ERR).
+
+Comprovem que els registres inclouen la data, l'hora i el nivell del missatge.
 
 ---
 
