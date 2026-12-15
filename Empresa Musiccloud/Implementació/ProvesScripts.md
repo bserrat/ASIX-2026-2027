@@ -130,3 +130,9 @@ Comprovem que els grups del fitxer `grups.csv` s'han creat correctament dins de 
 Tornem a executar el mateix script sense eliminar els grups creats anteriorment.
 
 **Resultat esperat:** L'script detecta que els grups ja existeixen i registra un avís al fitxer `crear_grups.warn`.
+
+### Prova 3: Comprovar els errors
+
+Modifiquem temporalment una ruta del fitxer `grups.csv` perquè sigui incorrecta i tornem a executar l'script.
+
+**Resultat esperat:** L'script no pot crear el grup i registra l'error al fitxer `crear_grups.err`.
