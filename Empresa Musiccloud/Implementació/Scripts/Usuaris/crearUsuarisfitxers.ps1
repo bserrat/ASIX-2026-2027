@@ -101,3 +101,17 @@ function crear_usuari($nom, $cognom, $nom_usuari, $contrasenya, $ruta) {
     }
 
 }
+
+function executar_script {
+
+    crear_carpeta_logs
+
+    crear_fitxers_logs
+
+    registrar_log "INFO" "Inici de l'execució"
+
+    llegir_csv
+
+    registrar_log "INFO" "Final de l'execució"
+
+}
