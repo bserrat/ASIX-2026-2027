@@ -7,9 +7,13 @@ param(
 
 Import-Module ActiveDirectory
 
-foreach ($usuari in $usuaris) {
+function crear_usuari($usuari) {
 
     if (!(Get-ADUser -Filter "SamAccountName -eq '$usuari'")) {
-        New-ADUser -Name $usuari -SamAccountName $usuari -Path $ruta -AccountPassword (ConvertTo-SecureString "Asix1234." -AsPlainText -Force) -Enabled $true
+        New-ADUser -Name $usuari -SamAccountName $usuari -Path $ruta -AccountPassword (ConvertTo-SecureString "Patata123" -AsPlainText -Force) -Enabled $true
     }
+}
+
+foreach ($usuari in $usuaris) {
+    crear_usuari $usuari
 }
