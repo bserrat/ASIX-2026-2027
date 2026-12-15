@@ -60,3 +60,44 @@ function llegir_csv {
     }
 
 }
+
+function crear_usuari($nom, $cognom, $nom_usuari, $contrasenya, $ruta) {
+
+    try {
+
+        Get-ADUser -Identity $nom_usuari -ErrorAction Stop
+
+        registrar_log "WARN" "L'usuari ja existeix: $nom_usuari"
+
+    }
+    catch {
+
+        try {
+
+            Get-ADOrganizationalUnit -Identity $ruta -ErrorAction Stop
+
+            $contrasenya_segura = ConvertTo-SecureString $contrasenya -AsPlainText -Force
+
+            New-ADUser -Name "$nom $cognom" `
+                -GivenName $nom `
+                -Surname $cognom `
+                -SamAccountName $nom_usuari `
+                -UserPrincipalName "$nom_usuari@musiccloud.local" `
+                -Path $ruta `
+                -AccountPassword $contrasenya_segura `
+                -Enabled $true `
+                -ChangePasswordAtLogon $true `
+                -ErrorAction Stop
+
+            registrar_log "INFO" "Usuari creat correctament: $nom_usuari"
+
+        }
+        catch {
+
+            registrar_log "ERR" "Error creant l'usuari: $nom_usuari"
+
+        }
+
+    }
+
+}
