@@ -136,3 +136,13 @@ Tornem a executar el mateix script sense eliminar els grups creats anteriorment.
 Modifiquem temporalment una ruta del fitxer `grups.csv` perquè sigui incorrecta i tornem a executar l'script.
 
 **Resultat esperat:** L'script no pot crear el grup i registra l'error al fitxer `crear_grups.err`.
+
+### Prova 4: Comprovar els fitxers de logs
+
+Entrem a la carpeta `logs` i comprovem que s'han creat els tres fitxers:
+
+- `crear_grups.log` – Registra les operacions correctes (INFO).
+- `crear_grups.warn` – Registra els grups que ja existeixen (WARN).
+- `crear_grups.err` – Registra els errors (ERR).
+
+Comprovem que els registres inclouen la data, l'hora i el nivell del missatge.
