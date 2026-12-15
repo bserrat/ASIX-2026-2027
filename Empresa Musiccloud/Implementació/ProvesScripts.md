@@ -111,53 +111,16 @@ Comprovem que els registres inclouen la data, l'hora i el nivell del missatge.
 
 ---
 
-## 5. Creació de grups mitjançant CSV
+## Script 5 – Crear grups amb fitxers i funcions
 
-### Prova 1: Crear grups
+### Prova 1: Crear els grups
 
-- Executar l'script amb el fitxer `grups.csv`.
-- Comprovar que es creen els grups dins de les OU indicades.
-- Comprovar que al fitxer `logGrups.txt` apareix `Grup creat`.
+Executem el script des de la carpeta `ASIX-2026-2027`:
 
-### Prova 2: Grup ja existent
+```powershell
+& ".\Empresa Musiccloud\Implementació\Scripts\Grups\crearGrupsfitxers.ps1"
+```
 
-- Tornar a executar l'script.
-- Comprovar que no es creen grups duplicats.
-- Comprovar que al registre apareix `El grup ja existeix`.
+Comprovem que els grups del fitxer `grups.csv` s'han creat correctament dins de l'OU corresponent del domini `musiccloud.local`.
 
-### Prova 3: OU inexistent
-
-- Modificar una ruta del fitxer `grups.csv` perquè no existeixi.
-- Executar l'script.
-- Comprovar que no es crea el grup.
-- Comprovar que al registre apareix `La OU no existeix`.
-
----
-
-## 6. Creació d'usuaris mitjançant CSV
-
-### Prova 1: Crear usuaris
-
-- Executar l'script amb el fitxer `usuaris.csv`.
-- Comprovar que es creen els usuaris dins de les OU indicades.
-- Comprovar que els comptes estan habilitats.
-- Comprovar que al fitxer `logUsuaris.txt` apareix `Usuari creat`.
-
-### Prova 2: Usuari ja existent
-
-- Tornar a executar l'script.
-- Comprovar que no es creen usuaris duplicats.
-- Comprovar que al registre apareix `L'usuari ja existeix`.
-
-### Prova 3: OU inexistent
-
-- Modificar una ruta del fitxer `usuaris.csv` perquè no existeixi.
-- Executar l'script.
-- Comprovar que no es crea l'usuari.
-- Comprovar que al registre apareix `La OU no existeix`.
-
-### Prova 4: Canvi de contrasenya
-
-- Comprovar que els usuaris creats tenen l'opció de canviar la contrasenya activada en el pròxim inici de sessió.
-
----
+**Resultat esperat:** Els grups es creen correctament i es registra el resultat al fitxer `crear_grups.log`.
