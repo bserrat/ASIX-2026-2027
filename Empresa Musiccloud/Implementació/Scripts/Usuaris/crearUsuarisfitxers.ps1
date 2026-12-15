@@ -1,19 +1,12 @@
-param(
-    [Parameter(Mandatory=$true)]
-    [string[]]$usuaris,
-
-    [string]$ruta = "OU=Usuaris,DC=musiccloud,DC=local"
-)
-
 Import-Module ActiveDirectory
 
-function crear_usuari($usuari) {
+$carpeta = ".\Empresa Musiccloud\Implementació\Scripts\Usuaris"
+$fitxer = "$carpeta\usuaris.csv"
+$logs = "$carpeta\logs"
 
-    if (!(Get-ADUser -Filter "SamAccountName -eq '$usuari'")) {
-        New-ADUser -Name $usuari -SamAccountName $usuari -Path $ruta -AccountPassword (ConvertTo-SecureString "Patata123" -AsPlainText -Force) -Enabled $true
-    }
-}
+function registrar_log($nivell, $missatge) {
 
-foreach ($usuari in $usuaris) {
-    crear_usuari $usuari
+    $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+
+    "$data [$nivell] $missatge" | Out-File "$logs\crear_usuaris.$($nivell.ToLower())" -Append
 }
