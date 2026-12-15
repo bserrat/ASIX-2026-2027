@@ -12,9 +12,10 @@ function crear_carpeta_logs {
 
 }
 
-function registrar_log($nivell, $missatge) {
+function crear_fitxers_logs {
 
-    $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+    New-Item -ItemType File -Path "$logs\crear_usuaris.log" -Force
+    New-Item -ItemType File -Path "$logs\crear_usuaris.warn" -Force
+    New-Item -ItemType File -Path "$logs\crear_usuaris.err" -Force
 
-    "$data [$nivell] $missatge" | Out-File "$logs\crear_usuaris.$($nivell.ToLower())" -Append
 }
