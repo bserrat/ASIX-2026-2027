@@ -19,3 +19,15 @@ function crear_fitxers_logs {
     New-Item -ItemType File -Path "$logs\crear_usuaris.err" -Force
 
 }
+
+function registrar_log($nivell, $missatge) {
+
+    $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+
+    switch ($nivell) {
+        "INFO" { "$data [INFO] $missatge" | Out-File "$logs\crear_usuaris.log" -Append }
+        "WARN" { "$data [WARN] $missatge" | Out-File "$logs\crear_usuaris.warn" -Append }
+        "ERR"  { "$data [ERR] $missatge" | Out-File "$logs\crear_usuaris.err" -Append }
+    }
+
+}
