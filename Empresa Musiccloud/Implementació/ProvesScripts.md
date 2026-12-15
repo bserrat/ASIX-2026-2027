@@ -124,3 +124,9 @@ Executem el script des de la carpeta `ASIX-2026-2027`:
 Comprovem que els grups del fitxer `grups.csv` s'han creat correctament dins de l'OU corresponent del domini `musiccloud.local`.
 
 **Resultat esperat:** Els grups es creen correctament i es registra el resultat al fitxer `crear_grups.log`.
+
+### Prova 2: Comprovar els grups existents
+
+Tornem a executar el mateix script sense eliminar els grups creats anteriorment.
+
+**Resultat esperat:** L'script detecta que els grups ja existeixen i registra un avís al fitxer `crear_grups.warn`.
