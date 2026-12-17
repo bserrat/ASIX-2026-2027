@@ -18,6 +18,12 @@ function crear_fitxers_logs($logs, $tipus) {
 
 function registrar_log($logs, $tipus, $nivell, $missatge) {
 
+    $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 
+    switch ($nivell) {
+        "INFO" { "$data [INFO] $missatge" | Out-File "$logs\crear_$tipus.log" -Append }
+        "WARN" { "$data [WARN] $missatge" | Out-File "$logs\crear_$tipus.warn" -Append }
+        "ERR"  { "$data [ERR] $missatge" | Out-File "$logs\crear_$tipus.err" -Append }
+    }
 
 }
