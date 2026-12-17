@@ -58,6 +58,21 @@ function crear_ou($nom, $ruta, $logs) {
 
 function llegir_ous($fitxer, $logs) {
 
+    try {
 
+        $ous = Import-Csv $fitxer -ErrorAction Stop
+
+        registrar_log $logs "ous" "INFO" "Fitxer CSV llegit correctament"
+
+        foreach ($ou in $ous) {
+            crear_ou $ou.Nom $ou.Ruta $logs
+        }
+
+    }
+    catch {
+
+        registrar_log $logs "ous" "ERR" "Error llegint el fitxer CSV"
+
+    }
 
 }
