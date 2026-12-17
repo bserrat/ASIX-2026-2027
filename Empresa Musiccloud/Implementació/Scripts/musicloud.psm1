@@ -55,3 +55,9 @@ function crear_ou($nom, $ruta, $logs) {
     }
 
 }
+
+function llegir_ous($fitxer, $logs) {
+
+
+
+}
