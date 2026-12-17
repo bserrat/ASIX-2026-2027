@@ -79,5 +79,13 @@ function llegir_ous($fitxer, $logs) {
 
 function executar_ous($fitxer, $logs) {
 
+    crear_carpeta_logs $logs
+    crear_fitxers_logs $logs "ous"
+
+    registrar_log $logs "ous" "INFO" "Inici de l'execució"
+
+    llegir_ous $fitxer $logs
+
+    registrar_log $logs "ous" "INFO" "Final de l'execució"
 
 }
