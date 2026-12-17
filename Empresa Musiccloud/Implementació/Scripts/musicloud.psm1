@@ -76,3 +76,8 @@ function llegir_ous($fitxer, $logs) {
     }
 
 }
+
+function executar_ous($fitxer, $logs) {
+
+
+}
