@@ -89,3 +89,8 @@ function executar_ous($fitxer, $logs) {
     registrar_log $logs "ous" "INFO" "Final de l'execució"
 
 }
+
+function crear_grup($nom, $ruta, $logs) {
+
+
+}
