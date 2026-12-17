@@ -92,5 +92,30 @@ function executar_ous($fitxer, $logs) {
 
 function crear_grup($nom, $ruta, $logs) {
 
+    try {
+
+        Get-ADGroup -Identity $nom -ErrorAction Stop
+
+        registrar_log $logs "grups" "WARN" "El grup ja existeix: $nom"
+
+    }
+    catch {
+
+        try {
+
+            Get-ADOrganizationalUnit -Identity $ruta -ErrorAction Stop
+
+            New-ADGroup -Name $nom -SamAccountName $nom -GroupScope Global -GroupCategory Security -Path $ruta -ErrorAction Stop
+
+            registrar_log $logs "grups" "INFO" "Grup creat correctament: $nom"
+
+        }
+        catch {
+
+            registrar_log $logs "grups" "ERR" "Error creant el grup: $nom"
+
+        }
+
+    }
 
 }
