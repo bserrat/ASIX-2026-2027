@@ -27,3 +27,9 @@ function registrar_log($logs, $tipus, $nivell, $missatge) {
     }
 
 }
+
+function crear_ou($nom, $ruta, $logs) {
+
+
+
+}
