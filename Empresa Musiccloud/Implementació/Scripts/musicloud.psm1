@@ -122,5 +122,21 @@ function crear_grup($nom, $ruta, $logs) {
 
 function llegir_grups($fitxer, $logs) {
 
+    try {
+
+        $grups = Import-Csv $fitxer -ErrorAction Stop
+
+        registrar_log $logs "grups" "INFO" "Fitxer CSV llegit correctament"
+
+        foreach ($grup in $grups) {
+            crear_grup $grup.Nom $grup.Ruta $logs
+        }
+
+    }
+    catch {
+
+        registrar_log $logs "grups" "ERR" "Error llegint el fitxer CSV"
+
+    }
 
 }
