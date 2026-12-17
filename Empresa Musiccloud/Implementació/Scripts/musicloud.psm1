@@ -15,3 +15,9 @@ function crear_fitxers_logs($logs, $tipus) {
     New-Item -ItemType File -Path "$logs\crear_$tipus.err" -Force
 
 }
+
+function registrar_log($logs, $tipus, $nivell, $missatge) {
+
+
+
+}
