@@ -30,6 +30,28 @@ function registrar_log($logs, $tipus, $nivell, $missatge) {
 
 function crear_ou($nom, $ruta, $logs) {
 
+    try {
 
+        Get-ADOrganizationalUnit -Identity "OU=$nom,$ruta" -ErrorAction Stop
+
+        registrar_log $logs "ous" "WARN" "L'OU ja existeix: $nom"
+
+    }
+    catch {
+
+        try {
+
+            New-ADOrganizationalUnit -Name $nom -Path $ruta -ErrorAction Stop
+
+            registrar_log $logs "ous" "INFO" "OU creada correctament: $nom"
+
+        }
+        catch {
+
+            registrar_log $logs "ous" "ERR" "Error creant l'OU: $nom"
+
+        }
+
+    }
 
 }
