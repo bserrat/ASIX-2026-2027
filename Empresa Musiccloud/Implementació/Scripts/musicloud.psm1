@@ -119,3 +119,8 @@ function crear_grup($nom, $ruta, $logs) {
     }
 
 }
+
+function llegir_grups($fitxer, $logs) {
+
+
+}
