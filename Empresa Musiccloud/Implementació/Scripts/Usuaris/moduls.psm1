@@ -7,3 +7,4 @@ function crear_carpeta_logs {
     }
 
 }
+
